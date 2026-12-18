@@ -96,3 +96,15 @@ test('authenticated users can update and delete a boleto', function () {
 
     $this->assertDatabaseMissing('boletos', ['id' => $boleto->id]);
 });
+
+test('unauthenticated users cannot access boleto routes', function () {
+    $boleto = createTestBoleto();
+
+    $this->get(route('boletos.index'))->assertRedirect(route('login'));
+    $this->get(route('boletos.create'))->assertRedirect(route('login'));
+    $this->post(route('boletos.store'), [])->assertRedirect(route('login'));
+    $this->get(route('boletos.show', $boleto))->assertRedirect(route('login'));
+    $this->get(route('boletos.edit', $boleto))->assertRedirect(route('login'));
+    $this->put(route('boletos.update', $boleto), [])->assertRedirect(route('login'));
+    $this->delete(route('boletos.destroy', $boleto))->assertRedirect(route('login'));
+});

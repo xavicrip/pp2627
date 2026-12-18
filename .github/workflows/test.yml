@@ -1,0 +1,58 @@
+# pipeline CI
+name: CI
+
+on:
+  push:
+    branches: 
+        - master
+  pull_request:
+    branches:
+        - master
+jobs:
+    ci:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v3
+              with:
+                persist-credentials: false
+        
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                php-version: '8.5.1'
+                tools: composer
+                coverage: none
+                extensions: sqlite, pdo_sqlite
+
+           - name: Setup Node.js
+              uses: actions/setup-node@v3
+              with:
+                node-version: '25'
+                cache: 'npm'
+
+             - name: Install dependencies
+              run: |
+                composer install --no-progress --no-suggest --prefer-dist
+                npm ci
+            
+            - name: Install Javascript dependencies
+              run: npm ci
+            
+            - name: Preparar la aplicacion
+                run: |
+                    cp .env.example .env
+                    php artisan key:generate
+                    touch database/database.sqlite
+                    php artisan migrate  --force
+
+            - name: Run lint, static, tests and coverage
+              run: |
+                composer ci:check
+                npm run lint
+                npm run test:unit
+                npm run test:feature
+                npm run test:coverage        
+            
+            -name: Build frontend
+              run: npm run build
