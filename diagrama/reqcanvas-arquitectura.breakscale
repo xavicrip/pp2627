@@ -1,0 +1,541 @@
+{
+  "app": "breakscale",
+  "version": 1,
+  "savedAt": "2026-12-02T13:46:42.445Z",
+  "topology": {
+    "nodes": [
+      {
+        "id": "users",
+        "kind": "client",
+        "label": "Usuarios (navegador)",
+        "x": 40,
+        "y": 340,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 1,
+          "serviceMs": 0,
+          "serviceCv": 0,
+          "queueLimit": 0,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 10000,
+          "retries": 0,
+          "rps": 30
+        }
+      },
+      {
+        "id": "web",
+        "kind": "service",
+        "label": "Web · SPA React + proxy",
+        "x": 320,
+        "y": 340,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 256,
+          "serviceMs": 2,
+          "serviceCv": 0.3,
+          "queueLimit": 1024,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0
+        }
+      },
+      {
+        "id": "ws",
+        "kind": "websocket",
+        "label": "Colaboración · Socket.IO",
+        "x": 620,
+        "y": 120,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 400,
+          "serviceMs": 5,
+          "serviceCv": 0.4,
+          "queueLimit": 0,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0,
+          "connectionMs": 30000
+        }
+      },
+      {
+        "id": "pubsub",
+        "kind": "pubsub",
+        "label": "Redis · adaptador Socket.IO",
+        "x": 920,
+        "y": 120,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 1,
+          "serviceMs": 0.5,
+          "serviceCv": 0.2,
+          "queueLimit": 0,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0
+        }
+      },
+      {
+        "id": "rl",
+        "kind": "ratelimiter",
+        "label": "Rate limit por ruta",
+        "x": 620,
+        "y": 340,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 1,
+          "serviceMs": 0,
+          "serviceCv": 0,
+          "queueLimit": 0,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0,
+          "rateLimitRps": 200,
+          "burst": 200
+        }
+      },
+      {
+        "id": "api",
+        "kind": "service",
+        "label": "API · Fastify (Node.js)",
+        "x": 920,
+        "y": 340,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 64,
+          "serviceMs": 20,
+          "serviceCv": 0.6,
+          "queueLimit": 128,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0
+        }
+      },
+      {
+        "id": "cron",
+        "kind": "cron",
+        "label": "Planificador de análisis",
+        "x": 920,
+        "y": 600,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 1,
+          "serviceMs": 0,
+          "serviceCv": 0,
+          "queueLimit": 0,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0,
+          "intervalMs": 60000,
+          "batchSize": 5
+        }
+      },
+      {
+        "id": "analytics",
+        "kind": "service",
+        "label": "Analytics · FastAPI (Python)",
+        "x": 1480,
+        "y": 40,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 8,
+          "serviceMs": 150,
+          "serviceCv": 0.8,
+          "queueLimit": 64,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0
+        }
+      },
+      {
+        "id": "mongo",
+        "kind": "db",
+        "label": "MongoDB",
+        "x": 1480,
+        "y": 220,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 20,
+          "serviceMs": 8,
+          "serviceCv": 0.7,
+          "queueLimit": 200,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0,
+          "lockMs": 5
+        }
+      },
+      {
+        "id": "s3",
+        "kind": "objectstore",
+        "label": "S3 · imágenes y exportes",
+        "x": 1480,
+        "y": 400,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 64,
+          "serviceMs": 90,
+          "serviceCv": 0.4,
+          "queueLimit": 1024,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0,
+          "prefixRps": 150
+        }
+      },
+      {
+        "id": "queue",
+        "kind": "queue",
+        "label": "Redis · colas BullMQ",
+        "x": 1480,
+        "y": 600,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 1,
+          "serviceMs": 1,
+          "serviceCv": 0.2,
+          "queueLimit": 5000,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0
+        }
+      },
+      {
+        "id": "aiw",
+        "kind": "worker",
+        "label": "Worker IA · detección, artefactos, arquitectura",
+        "x": 1800,
+        "y": 520,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 2,
+          "serviceMs": 8000,
+          "serviceCv": 0.8,
+          "queueLimit": 0,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0
+        }
+      },
+      {
+        "id": "miner",
+        "kind": "worker",
+        "label": "Worker de análisis · proceso hijo",
+        "x": 1800,
+        "y": 700,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 1,
+          "serviceMs": 45000,
+          "serviceCv": 0.5,
+          "queueLimit": 0,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0
+        }
+      },
+      {
+        "id": "claude",
+        "kind": "service",
+        "label": "Anthropic API (Claude)",
+        "x": 2140,
+        "y": 520,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 50,
+          "serviceMs": 6000,
+          "serviceCv": 0.6,
+          "queueLimit": 200,
+          "hitRate": 0,
+          "errorRate": 0.01,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0
+        }
+      },
+      {
+        "id": "router",
+        "kind": "lb",
+        "label": "Rutas de la API",
+        "x": 1200,
+        "y": 340,
+        "config": {
+          "instances": 1,
+          "replicaCount": 3,
+          "replicationLagMs": 50,
+          "readFraction": 0.9,
+          "shardCount": 4,
+          "shardCapacity": 4,
+          "hotKeyFraction": 0,
+          "capacity": 256,
+          "serviceMs": 0.5,
+          "serviceCv": 0.2,
+          "queueLimit": 1024,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "users->web",
+        "from": "users",
+        "to": "web",
+        "weight": 1
+      },
+      {
+        "id": "web->rl",
+        "from": "web",
+        "to": "rl",
+        "weight": 0.9
+      },
+      {
+        "id": "web->ws",
+        "from": "web",
+        "to": "ws",
+        "weight": 0.1
+      },
+      {
+        "id": "ws->pubsub",
+        "from": "ws",
+        "to": "pubsub",
+        "weight": 1
+      },
+      {
+        "id": "rl->api",
+        "from": "rl",
+        "to": "api",
+        "weight": 1
+      },
+      {
+        "id": "analytics->mongo",
+        "from": "analytics",
+        "to": "mongo",
+        "weight": 1
+      },
+      {
+        "id": "cron->queue",
+        "from": "cron",
+        "to": "queue",
+        "weight": 1
+      },
+      {
+        "id": "queue->aiw",
+        "from": "queue",
+        "to": "aiw",
+        "weight": 0.6
+      },
+      {
+        "id": "queue->miner",
+        "from": "queue",
+        "to": "miner",
+        "weight": 0.4
+      },
+      {
+        "id": "aiw->claude",
+        "from": "aiw",
+        "to": "claude",
+        "weight": 1
+      },
+      {
+        "id": "miner->claude",
+        "from": "miner",
+        "to": "claude",
+        "weight": 1
+      },
+      {
+        "id": "api->router",
+        "from": "api",
+        "to": "router",
+        "weight": 1
+      },
+      {
+        "id": "router->mongo",
+        "from": "router",
+        "to": "mongo",
+        "weight": 0.85
+      },
+      {
+        "id": "router->s3",
+        "from": "router",
+        "to": "s3",
+        "weight": 0.1
+      },
+      {
+        "id": "router->analytics",
+        "from": "router",
+        "to": "analytics",
+        "weight": 0.045
+      },
+      {
+        "id": "router->queue",
+        "from": "router",
+        "to": "queue",
+        "weight": 0.005
+      }
+    ],
+    "annotations": [
+      {
+        "id": "sec-railway",
+        "kind": "section",
+        "label": "Railway · producción",
+        "x": 290,
+        "y": -20,
+        "width": 1800,
+        "height": 900,
+        "tone": 0
+      },
+      {
+        "id": "sec-ext",
+        "kind": "section",
+        "label": "Servicio externo",
+        "x": 2120,
+        "y": 470,
+        "width": 280,
+        "height": 200,
+        "tone": 2
+      },
+      {
+        "id": "note-1",
+        "kind": "note",
+        "text": "ReqCanvas: del diagrama de actividades a la arquitectura de software. La API atiende el canvas, los requisitos y los exportes; el trabajo pesado de IA va a colas en Redis.",
+        "x": 40,
+        "y": -20,
+        "width": 230,
+        "size": "md",
+        "font": "hand"
+      },
+      {
+        "id": "note-2",
+        "kind": "note",
+        "text": "Cada análisis corre en un proceso hijo que libera la memoria al terminar (ADR 0015).",
+        "x": 1800,
+        "y": 880,
+        "width": 280,
+        "size": "md",
+        "font": "hand"
+      },
+      {
+        "id": "note-3",
+        "kind": "note",
+        "text": "Las aprobaciones del superadmin controlan cuánto se llama a Claude.",
+        "x": 2140,
+        "y": 700,
+        "width": 240,
+        "size": "md",
+        "font": "hand"
+      }
+    ]
+  }
+}
