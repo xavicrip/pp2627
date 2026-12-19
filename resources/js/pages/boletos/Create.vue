@@ -35,7 +35,9 @@ function submit(): void {
     <div class="mx-auto flex w-full max-w-3xl flex-col gap-6">
         <div>
             <h1 class="text-2xl font-semibold">Nuevo boleto</h1>
-            <p class="text-sm text-muted-foreground">Ingresa los datos del viaje.</p>
+            <p class="text-sm text-muted-foreground">
+                Ingresa los datos del viaje.
+            </p>
         </div>
 
         <form class="grid gap-5 rounded-xl border p-6" @submit.prevent="submit">
@@ -67,19 +69,35 @@ function submit(): void {
             <div class="grid gap-5 sm:grid-cols-2">
                 <div class="grid gap-2">
                     <Label for="fecha_viaje">Fecha de viaje</Label>
-                    <Input id="fecha_viaje" type="date" v-model="form.fecha_viaje" required />
+                    <Input
+                        id="fecha_viaje"
+                        type="date"
+                        v-model="form.fecha_viaje"
+                        required
+                    />
                     <InputError :message="form.errors.fecha_viaje" />
                 </div>
                 <div class="grid gap-2">
                     <Label for="precio">Precio</Label>
-                    <Input id="precio" type="number" min="0" step="0.01" v-model="form.precio" required />
+                    <Input
+                        id="precio"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        v-model="form.precio"
+                        required
+                    />
                     <InputError :message="form.errors.precio" />
                 </div>
             </div>
 
             <div class="grid gap-2">
                 <Label for="estado">Estado</Label>
-                <select id="estado" v-model="form.estado" class="h-9 rounded-md border bg-background px-3 text-sm">
+                <select
+                    id="estado"
+                    v-model="form.estado"
+                    class="h-9 rounded-md border bg-background px-3 text-sm"
+                >
                     <option value="emitido">Emitido</option>
                     <option value="usado">Usado</option>
                     <option value="cancelado">Cancelado</option>
@@ -91,7 +109,9 @@ function submit(): void {
                 <Button type="button" variant="outline" as-child>
                     <a href="/boletos">Cancelar</a>
                 </Button>
-                <Button type="submit" :disabled="form.processing">Crear boleto</Button>
+                <Button type="submit" :disabled="form.processing"
+                    >Crear boleto</Button
+                >
             </div>
         </form>
     </div>

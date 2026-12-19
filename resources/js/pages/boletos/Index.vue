@@ -41,7 +41,9 @@ function eliminar(boleto: Boleto): void {
         <div class="flex items-center justify-between">
             <div>
                 <h1 class="text-2xl font-semibold">Boletos</h1>
-                <p class="text-sm text-muted-foreground">Gestiona los boletos emitidos.</p>
+                <p class="text-sm text-muted-foreground">
+                    Gestiona los boletos emitidos.
+                </p>
             </div>
             <Button as-child>
                 <Link href="/boletos/create">Nuevo boleto</Link>
@@ -62,29 +64,51 @@ function eliminar(boleto: Boleto): void {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="boleto in boletos.data" :key="boleto.id" class="border-b last:border-0">
-                        <td class="px-4 py-3 font-medium">{{ boleto.codigo }}</td>
+                    <tr
+                        v-for="boleto in boletos.data"
+                        :key="boleto.id"
+                        class="border-b last:border-0"
+                    >
+                        <td class="px-4 py-3 font-medium">
+                            {{ boleto.codigo }}
+                        </td>
                         <td class="px-4 py-3">{{ boleto.pasajero }}</td>
-                        <td class="px-4 py-3">{{ boleto.origen }} - {{ boleto.destino }}</td>
+                        <td class="px-4 py-3">
+                            {{ boleto.origen }} - {{ boleto.destino }}
+                        </td>
                         <td class="px-4 py-3">{{ boleto.fecha_viaje }}</td>
                         <td class="px-4 py-3">${{ boleto.precio }}</td>
                         <td class="px-4 py-3">
-                            <Badge variant="secondary">{{ boleto.estado }}</Badge>
+                            <Badge variant="secondary">{{
+                                boleto.estado
+                            }}</Badge>
                         </td>
                         <td class="px-4 py-3">
                             <div class="flex justify-end gap-2">
                                 <Button variant="outline" size="sm" as-child>
-                                    <Link :href="`/boletos/${boleto.id}`">Ver</Link>
+                                    <Link :href="`/boletos/${boleto.id}`"
+                                        >Ver</Link
+                                    >
                                 </Button>
                                 <Button variant="outline" size="sm" as-child>
-                                    <Link :href="`/boletos/${boleto.id}/edit`">Editar</Link>
+                                    <Link :href="`/boletos/${boleto.id}/edit`"
+                                        >Editar</Link
+                                    >
                                 </Button>
-                                <Button variant="destructive" size="sm" @click="eliminar(boleto)">Eliminar</Button>
+                                <Button
+                                    variant="destructive"
+                                    size="sm"
+                                    @click="eliminar(boleto)"
+                                    >Eliminar</Button
+                                >
                             </div>
                         </td>
                     </tr>
                     <tr v-if="boletos.data.length === 0">
-                        <td colspan="7" class="px-4 py-10 text-center text-muted-foreground">
+                        <td
+                            colspan="7"
+                            class="px-4 py-10 text-center text-muted-foreground"
+                        >
                             No hay boletos registrados.
                         </td>
                     </tr>

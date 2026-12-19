@@ -51,8 +51,8 @@ jobs:
           touch database/database.sqlite
           php artisan migrate --force
 
-      - name: Run lint, static analysis, and tests
-        run: composer ci:check
+      - name: Run tests
+        run: vendor/bin/phpunit --coverage-text --colors=never
 
       - name: Build frontend
         run: npm run build

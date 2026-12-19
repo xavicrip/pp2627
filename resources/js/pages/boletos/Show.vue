@@ -32,7 +32,9 @@ defineOptions({
     <div class="mx-auto flex w-full max-w-2xl flex-col gap-6">
         <div class="flex items-center justify-between">
             <div>
-                <h1 class="text-2xl font-semibold">Boleto {{ boleto.codigo }}</h1>
+                <h1 class="text-2xl font-semibold">
+                    Boleto {{ boleto.codigo }}
+                </h1>
                 <p class="text-sm text-muted-foreground">Detalle del boleto.</p>
             </div>
             <Badge variant="secondary">{{ boleto.estado }}</Badge>
