@@ -1,57 +1,58 @@
-# pipeline CI
 name: CI
 
 on:
   push:
-    branches: 
-        - master
+    branches:
+      - master
   pull_request:
     branches:
-        - master
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-    ci:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v3
-              with:
-                persist-credentials: false
-        
-            - name: Setup PHP
-              uses: shivammathur/setup-php@v2
-              with:
-                php-version: '8.5.1'
-                tools: composer
-                coverage: none
-                extensions: sqlite, pdo_sqlite
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
 
-            - name: Setup Node.js
-              uses: actions/setup-node@v3
-              with:
-                node-version: '25'
-                cache: 'npm'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-            - name: Install dependencies
-              run: |
-                composer install --no-progress --no-suggest --prefer-dist
-                npm ci
-            
-            - name: Install Javascript dependencies
-              run: npm ci
-            
-            - name: Preparar la aplicacion
-              run: |
-                    cp .env.example .env
-                    php artisan key:generate
-                    touch database/database.sqlite
-                    php artisan migrate  --force
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: composer:v2
+          coverage: none
+          extensions: sqlite3, pdo_sqlite
 
-            - name: Run lint, static, tests and coverage
-              run: |
-                npm run lint
-                npm run test:unit
-                npm run test:feature
-                npm run test:coverage        
-            
-            - name: buid frontend
-              run: npm run build
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress --optimize-autoloader
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: Prepare application
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          touch database/database.sqlite
+          php artisan migrate --force
+
+      - name: Run lint, static analysis, and tests
+        run: composer ci:check
+
+      - name: Build frontend
+        run: npm run build
