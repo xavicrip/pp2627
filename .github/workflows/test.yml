@@ -28,7 +28,7 @@ jobs:
         with:
           php-version: '8.5'
           tools: composer:v2
-          coverage: none
+          coverage: pcov
           extensions: sqlite3, pdo_sqlite
 
       - name: Setup Node.js
@@ -52,7 +52,7 @@ jobs:
           php artisan migrate --force
 
       - name: Run tests
-        run: vendor/bin/phpunit --coverage-text --colors=never
+        run: vendor/bin/pest --coverage-text --colors=never
 
       - name: Build frontend
         run: npm run build
