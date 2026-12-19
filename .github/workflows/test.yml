@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches:
-      - main
+      - master
   pull_request:
   workflow_dispatch:
 
@@ -49,8 +49,8 @@ jobs:
           touch database/database.sqlite
           php artisan migrate --force
 
-      - name: Run lint, static analysis, and tests
-        run: composer ci:check
-
       - name: Build frontend
         run: npm run build
+
+      - name: Run lint, static analysis, and tests
+        run: composer ci:check
